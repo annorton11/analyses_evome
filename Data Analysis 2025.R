@@ -98,10 +98,10 @@ watertemp_DF <-  tmp1 %>%
       tz = "America/Anchorage"   ) )
 
 
-# read in nutrients, Needs DOC/TN values!
+# read in nutrients
   ID2 <-  "1izkn-8GAcGdxYs80yPCqeZB5-WejlravT4IsZdiiNw4"
 DIN_DF <- as.data.frame(read_sheet(ID2, sheet = 1, na = "NA")) %>%
-  left_join(LatLongDF, by = c("site_ID" = "Site_ID"))
+  left_join(LatLongDF, by = c("site_id" = "Site_ID"))
 
 # pivot longer
 DIN_DF_long <- pivot_longer(DIN_DF, cols = NO_ugL:TN_ugL, names_to = "Nutrient", values_to = "conc")
